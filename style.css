@@ -1,0 +1,251 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #e0eafc, #cfdef3);
+    color: #222;
+    min-height: 100vh;
+}
+
+.pricing-section {
+    max-width: 1200px;
+    margin: auto;
+    padding: 60px 20px;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.tagline {
+    color: #4169e1;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.heading h1 {
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.heading p:last-child {
+    color: #666;
+}
+
+/* Billing toggle */
+
+.billing-toggle {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 45px;
+}
+
+.toggle-btn {
+    border: 1px solid #4169e1;
+    background: white;
+    color: #4169e1;
+    padding: 12px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.toggle-btn.active,
+.toggle-btn:hover {
+    background: #4169e1;
+    color: white;
+}
+
+.save {
+    font-size: 11px;
+    margin-left: 5px;
+}
+
+/* Pricing cards */
+
+.pricing-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    align-items: stretch;
+}
+
+.pricing-card {
+    position: relative;
+    background: white;
+    padding: 35px 25px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+    overflow: hidden;
+}
+
+.pricing-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+.pricing-card h2 {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.description {
+    color: #777;
+    margin-bottom: 25px;
+}
+
+.price {
+    margin-bottom: 8px;
+}
+
+.amount {
+    font-size: 42px;
+    font-weight: bold;
+    color: #4169e1;
+}
+
+.period {
+    color: #777;
+}
+
+.plan-info {
+    color: #888;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.pricing-card ul {
+    list-style: none;
+    text-align: left;
+    margin-bottom: 30px;
+}
+
+.pricing-card li {
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+    color: #555;
+}
+
+.choose-btn {
+    display: block;
+    text-decoration: none;
+    background: #4169e1;
+    color: white;
+    padding: 13px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: background 0.3s, transform 0.3s;
+}
+
+.choose-btn:hover {
+    background: #2548b8;
+    transform: scale(1.04);
+}
+
+/* Popular plan */
+
+.popular {
+    border: 2px solid #4169e1;
+    transform: scale(1.04);
+}
+
+.popular:hover {
+    transform: scale(1.04) translateY(-8px);
+}
+
+.ribbon {
+    position: absolute;
+    top: 15px;
+    right: -32px;
+    background: #4169e1;
+    color: white;
+    padding: 7px 35px;
+    font-size: 11px;
+    font-weight: bold;
+    transform: rotate(35deg);
+}
+
+.best-value .ribbon {
+    background: #15966b;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    margin-top: 55px;
+    color: #555;
+}
+
+footer a {
+    display: inline-block;
+    margin-top: 10px;
+    color: #4169e1;
+}
+
+/* Responsive design */
+
+@media (max-width: 800px) {
+    .pricing-container {
+        grid-template-columns: 1fr;
+        max-width: 450px;
+        margin: auto;
+    }
+
+    .popular {
+        order: -1;
+        transform: none;
+    }
+
+    .popular:hover {
+        transform: translateY(-8px);
+    }
+
+    .heading h1 {
+        font-size: 28px;
+    }
+}
+
+@media (max-width: 400px) {
+    .pricing-section {
+        padding: 40px 15px;
+    }
+
+    .amount {
+        font-size: 35px;
+    }
+
+    .toggle-btn {
+        padding: 10px 14px;
+    }
+}
+
+/* Keyboard accessibility */
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #ff9800;
+    outline-offset: 4px;
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
